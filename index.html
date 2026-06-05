@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>COT Terminal</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="terminal-shell">
+      <header class="topbar">
+        <div class="brand-block">
+          <div class="brand">COT &lt;GO&gt;</div>
+          <div class="subtitle">Commitment of Traders Bias Monitor</div>
+        </div>
+        <div class="status-strip" aria-label="Report metadata">
+          <span>AS OF <strong>2026-05-19</strong></span>
+          <span>FX</span>
+          <span>RATES</span>
+          <span>DELAYED DATA</span>
+        </div>
+      </header>
+
+      <section class="command-row" aria-label="Terminal controls">
+        <div class="command-prompt">
+          <span class="prompt-label">COMMAND</span>
+          <input id="searchInput" type="search" placeholder="FILTER SYMBOL, BIAS, OR MARKET" autocomplete="off" />
+        </div>
+        <div class="segmented" role="tablist" aria-label="Table view">
+          <button class="segment active" data-view="majors" type="button">MAJORS</button>
+          <button class="segment" data-view="crosses" type="button">CROSSES</button>
+          <button class="segment" data-view="futures" type="button">FUTURES</button>
+          <button class="segment" data-view="rates" type="button">RATES</button>
+          <button class="segment" data-view="all" type="button">ALL</button>
+        </div>
+        <button class="refresh-button" id="refreshButton" type="button">REFRESH</button>
+      </section>
+
+      <section class="refresh-status" id="refreshStatus" aria-live="polite">
+        Static snapshot loaded. Start the local refresh server to update from CFTC.
+      </section>
+
+      <section class="market-tape" aria-label="Bias summary">
+        <div class="ticker-cell">
+          <span class="ticker-label">STRONGEST</span>
+          <strong>BRL</strong>
+          <span>AUD</span>
+          <span>MXN</span>
+          <span>EUR</span>
+        </div>
+        <div class="ticker-cell">
+          <span class="ticker-label">WEAKEST</span>
+          <strong>NZD</strong>
+          <span>CHF</span>
+          <span>JPY</span>
+          <span>GBP</span>
+        </div>
+        <div class="ticker-cell">
+          <span class="ticker-label">RATES</span>
+          <strong>BEARISH BONDS</strong>
+          <span>5Y improving</span>
+          <span>10Y weak</span>
+          <span>30Y weak</span>
+        </div>
+        <div class="ticker-cell warning">
+          <span class="ticker-label">CAVEAT</span>
+          <strong>COT IS DELAYED</strong>
+          <span>Confirm with price</span>
+        </div>
+      </section>
+
+      <section class="grid-panel" id="majorsPanel" data-panel="majors">
+        <div class="panel-header">
+          <div>
+            <h1>Major FX Pairs</h1>
+            <p>Spot-pair interpretation of currency futures positioning.</p>
+          </div>
+          <span class="panel-code">FXM COT</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Pair</th>
+                <th>Bias</th>
+                <th>Prev Bias</th>
+                <th>Retail Bias</th>
+                <th>Score</th>
+                <th>Change</th>
+                <th>Positioning Read</th>
+              </tr>
+            </thead>
+            <tbody id="majorsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="grid-panel" id="crossesPanel" data-panel="crosses">
+        <div class="panel-header">
+          <div>
+            <h1>Major FX Crosses</h1>
+            <p>Relative currency-strength scores from COT net and weekly change.</p>
+          </div>
+          <span class="panel-code">FXC COT</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Cross</th>
+                <th>Bias</th>
+                <th>Prev Bias</th>
+                <th>Retail Bias</th>
+                <th>Spread</th>
+                <th>Change</th>
+                <th>Relative Read</th>
+              </tr>
+            </thead>
+            <tbody id="crossesBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="grid-panel" id="futuresPanel" data-panel="futures">
+        <div class="panel-header">
+          <div>
+            <h1>Futures Watchlist</h1>
+            <p>Every symbol from the Futures.txt watchlist mapped to its CFTC COT market.</p>
+          </div>
+          <span class="panel-code">FUT COT</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Symbol</th>
+                <th>Category</th>
+                <th>Market</th>
+                <th>Bias</th>
+                <th>Prev Bias</th>
+                <th>Retail Bias</th>
+                <th>Spec Net</th>
+                <th>Wk Chg</th>
+                <th>Net/OI</th>
+                <th>Read</th>
+              </tr>
+            </thead>
+            <tbody id="futuresBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="grid-panel" id="ratesPanel" data-panel="rates">
+        <div class="panel-header">
+          <div>
+            <h1>Interest Rates</h1>
+            <p>Major policy rates plus futures COT bias shown as bond-price bias.</p>
+          </div>
+          <span class="panel-code">RATES COT</span>
+        </div>
+        <div class="subsection-title">
+          <span>Major Currency Policy Rates</span>
+          <small>Current verified policy rates, as of 2026-05-25</small>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Currency</th>
+                <th>Central Bank</th>
+                <th>Policy Rate</th>
+                <th>Last Decision</th>
+                <th>Next Risk</th>
+                <th>COT Context</th>
+              </tr>
+            </thead>
+            <tbody id="policyRatesBody"></tbody>
+          </table>
+        </div>
+        <div class="subsection-title">
+          <span>Rates Futures COT</span>
+          <small>Bond-price bias, yield implication</small>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Symbol</th>
+                <th>Market</th>
+                <th>Bias</th>
+                <th>Prev Bias</th>
+                <th>Retail Bias</th>
+                <th>Spec Net</th>
+                <th>Wk Chg</th>
+                <th>Net/OI</th>
+                <th>Read</th>
+              </tr>
+            </thead>
+            <tbody id="ratesBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer class="terminal-footer">
+        <span id="footerSource">Source: CFTC futures-only COT, positions as of 2026-05-19; central-bank policy rates verified 2026-05-25.</span>
+        <span>Not financial advice. COT is a 1-4 week positioning bias, not an entry signal.</span>
+      </footer>
+    </main>
+    <script src="./app.js"></script>
+  </body>
+</html>
